@@ -1,0 +1,11 @@
+import SAML_AUTH:*;
+
+Function SAMLAuthentication()
+   try
+      Local SAML_AUTH:Factory &factory = create SAML_AUTH:Factory();
+      Local SAML_AUTH:Signon &signonClass = &factory.getSignonClass();
+      &signonClass.process();
+   catch Exception &e
+      WriteToLog(%ApplicationLogFence_Error, "Cannot process signon request: " | &e.ToString( True));
+   end-try;
+End-Function;
